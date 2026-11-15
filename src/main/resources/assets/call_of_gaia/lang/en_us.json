@@ -141,5 +141,9 @@
   "advancements.call_of_gaia.judgement.title": "Judgement",
   "advancements.call_of_gaia.judgement.description": "Obtain Judgement",
   "advancements.call_of_gaia.the_world.title": "The World",
-  "advancements.call_of_gaia.the_world.description": "Obtain The World"
+  "advancements.call_of_gaia.the_world.description": "Obtain The World",
+
+
+  "key.call_of_gaia.tarot": "Activate Tarot Ability",
+  "key.call_of_gaia.category": "Call Of Gaia"
 }

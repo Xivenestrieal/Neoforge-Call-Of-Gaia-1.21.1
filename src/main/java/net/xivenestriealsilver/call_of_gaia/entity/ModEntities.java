@@ -9,6 +9,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.xivenestriealsilver.call_of_gaia.entity.custom.IceSpearProjectileEntity;
 import net.xivenestriealsilver.call_of_gaia.entity.custom.zaara.ZaaraEntity;
+import net.xivenestriealsilver.call_of_gaia.entity.projectile.FireBallProjectileEntity;
 
 import java.util.function.Supplier;
 
@@ -27,6 +28,11 @@ public class ModEntities {
     public static final Supplier<EntityType<IceSpearProjectileEntity>> ICE_SPEAR =
             ENTITY_TYPES.register("ice_spear", () -> EntityType.Builder.<IceSpearProjectileEntity>of(IceSpearProjectileEntity::new, MobCategory.MISC)
                     .sized(1.0f, 2.3f).build("ice_spear"));
+
+    public static final Supplier<EntityType<FireBallProjectileEntity>> FIRE_BALL =
+            ENTITY_TYPES.register("fire_ball", () -> EntityType.Builder.<FireBallProjectileEntity>of(FireBallProjectileEntity::new, MobCategory.MISC)
+                    .sized(1.0f, 2.3f).clientTrackingRange(4)
+                    .updateInterval(10).build("fire_ball"));
 
 
 
