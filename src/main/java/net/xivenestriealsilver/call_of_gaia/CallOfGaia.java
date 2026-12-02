@@ -1,6 +1,7 @@
 package net.xivenestriealsilver.call_of_gaia;
 
 import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.xivenestriealsilver.call_of_gaia.attachment.ModAttachments;
 import net.xivenestriealsilver.call_of_gaia.block.ModBlocks;
 import net.xivenestriealsilver.call_of_gaia.component.ModDataComponents;
 import net.xivenestriealsilver.call_of_gaia.effect.ModEffects;
@@ -55,6 +56,8 @@ public class CallOfGaia {
         ModEffects.register(modEventBus);
 
         ModEntities.register(modEventBus);
+
+        ModAttachments.ATTACHMENT_TYPES.register(modEventBus);
 
         // Register the item to a creative tab
         modEventBus.addListener(this::addCreative);

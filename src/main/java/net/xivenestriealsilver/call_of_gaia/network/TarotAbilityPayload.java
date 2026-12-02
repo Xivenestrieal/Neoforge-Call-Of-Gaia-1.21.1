@@ -8,6 +8,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 import net.xivenestriealsilver.call_of_gaia.item.custom.tarot_cards.AbstractTarotCardItem;
 import net.xivenestriealsilver.call_of_gaia.item.custom.tarot_cards.TheLoversCardItem;
+import net.xivenestriealsilver.call_of_gaia.item.custom.tarot_cards.TheTowerCardItem;
 
 public record TarotAbilityPayload() implements CustomPacketPayload {
 
@@ -66,6 +67,7 @@ public record TarotAbilityPayload() implements CustomPacketPayload {
                 case AbstractTarotCardItem.THE_DEVIL -> {
                 }
                 case AbstractTarotCardItem.THE_TOWER -> {
+                    TheTowerCardItem.activateAbility(sender);
                 }
                 case AbstractTarotCardItem.THE_STAR -> {
                 }

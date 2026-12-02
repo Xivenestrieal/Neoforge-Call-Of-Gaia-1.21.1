@@ -47,10 +47,5 @@ public class CallOfGaiaClient {
         event.register(ModKeyMappings.PRESS_TAROT.get());
     }
 
-    @SubscribeEvent
-    public static void onClientTick(ClientTickEvent.Post event) {
-        if (ModKeyMappings.PRESS_TAROT.get().consumeClick()) {
-            Objects.requireNonNull(Minecraft.getInstance().player).sendSystemMessage(Component.literal("The tarot!"));
-        }
-    }
+
 }
