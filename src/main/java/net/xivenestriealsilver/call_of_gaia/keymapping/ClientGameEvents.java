@@ -22,8 +22,7 @@ public class ClientGameEvents {
                 return;
             }
 
-            int targetId = mc.crosshairPickEntity != null ? mc.crosshairPickEntity.getId() : -1;
-            PacketDistributor.sendToServer(new TarotAbilityPayload(targetId));
+            PacketDistributor.sendToServer(new TarotAbilityPayload());
         }
     }
 }
