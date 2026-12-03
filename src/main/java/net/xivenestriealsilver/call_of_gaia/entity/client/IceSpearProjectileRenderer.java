@@ -25,7 +25,11 @@ public class IceSpearProjectileRenderer extends EntityRenderer<IceSpearProjectil
     public void render(IceSpearProjectileEntity pEntity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
         poseStack.pushPose();
 
-        if(!pEntity.isGrounded()) {
+        // Scale the spear model (1.0f for normal Ice Spear, larger for Great Ice Spear)
+        float scale = pEntity.getSpearScale();
+        poseStack.scale(scale, scale, scale);
+
+        if (!pEntity.isGrounded()) {
             poseStack.mulPose(Axis.YP.rotationDegrees(Mth.lerp(partialTicks, pEntity.yRotO, pEntity.getYRot())));
             poseStack.mulPose(Axis.XP.rotationDegrees(pEntity.getRenderingRotation() * 5f));
             poseStack.translate(0, -1.0f, 0);
@@ -36,7 +40,7 @@ public class IceSpearProjectileRenderer extends EntityRenderer<IceSpearProjectil
         }
 
         VertexConsumer vertexconsumer = ItemRenderer.getFoilBufferDirect(
-                buffer, this.model.renderType(this.getTextureLocation(pEntity)),false, false);
+                buffer, this.model.renderType(this.getTextureLocation(pEntity)), false, false);
         this.model.renderToBuffer(poseStack, vertexconsumer, packedLight, OverlayTexture.NO_OVERLAY);
         poseStack.popPose();
         super.render(pEntity, entityYaw, partialTicks, poseStack, buffer, packedLight);
