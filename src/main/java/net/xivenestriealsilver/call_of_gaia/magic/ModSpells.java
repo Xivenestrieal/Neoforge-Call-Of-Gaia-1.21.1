@@ -7,6 +7,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NewRegistryEvent;
 import net.neoforged.neoforge.registries.RegistryBuilder;
+import net.xivenestriealsilver.call_of_gaia.magic.spells.ice.IceSpearSpell;
 
 import java.util.function.Supplier;
 
@@ -20,7 +21,7 @@ public class ModSpells {
     public static final DeferredRegister<AbstractSpell> SPELLS =
             DeferredRegister.create(SPELL_REGISTRY, "call_of_gaia");
 
-    // public static final Supplier<AbstractSpell> FIREBOLT = SPELLS.register("firebolt", FireboltSpell::new);
+    public static final Supplier<AbstractSpell> ICE_SPEAR = SPELLS.register("ice_spear", IceSpearSpell::new);
 
     public static void register(IEventBus modEventBus) {
         modEventBus.addListener((NewRegistryEvent event) -> event.register(SPELL_REGISTRY));

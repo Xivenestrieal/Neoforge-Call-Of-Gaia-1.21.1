@@ -11,11 +11,14 @@ public class ModNetworking {
     @SubscribeEvent
     public static void registerPayloads(final RegisterPayloadHandlersEvent event) {
         final PayloadRegistrar registrar = event.registrar("1");
+
         registrar.playToServer(
                 TarotAbilityPayload.TYPE,
                 TarotAbilityPayload.STREAM_CODEC,
                 TarotAbilityPayload::handleOnServer
         );
+
+        // Add these two:
         registrar.playToServer(
                 CastSpellPayload.TYPE,
                 CastSpellPayload.STREAM_CODEC,
@@ -28,3 +31,4 @@ public class ModNetworking {
         );
     }
 }
+
