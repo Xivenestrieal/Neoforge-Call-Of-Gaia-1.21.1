@@ -23,7 +23,6 @@ public class CallOfGaiaClient {
         // Do not forget to add translations for your config options to the en_us.json file.
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
 
-        ModKeyMappings.register();
     }
 
     @SubscribeEvent
@@ -41,6 +40,10 @@ public class CallOfGaiaClient {
     @SubscribeEvent
     public static void registerKeyMappings(RegisterKeyMappingsEvent event) {
         event.register(ModKeyMappings.PRESS_ACTIVATE_TAROT.get());
+
+        event.register(ModKeyMappings.OPEN_SPELL_WHEEL_HOLD.get());
+        event.register(ModKeyMappings.OPEN_SPELL_WHEEL_TOGGLE.get());
+
     }
 
 

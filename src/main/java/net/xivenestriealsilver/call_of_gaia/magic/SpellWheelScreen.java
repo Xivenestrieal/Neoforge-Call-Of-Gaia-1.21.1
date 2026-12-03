@@ -1,5 +1,6 @@
-package net.xivenestriealsilver.call_of_gaia.soul_gui;
+package net.xivenestriealsilver.call_of_gaia.magic;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
 import net.minecraft.client.gui.GuiGraphics;
@@ -12,8 +13,6 @@ import net.xivenestriealsilver.call_of_gaia.attachment.CastingData;
 import net.xivenestriealsilver.call_of_gaia.attachment.CastingType;
 import net.xivenestriealsilver.call_of_gaia.attachment.ModAttachments;
 import net.xivenestriealsilver.call_of_gaia.keymapping.ModKeyMappings;
-import net.xivenestriealsilver.call_of_gaia.magic.AbstractSpell;
-import net.xivenestriealsilver.call_of_gaia.magic.ModSpells;
 import net.xivenestriealsilver.call_of_gaia.network.CastSpellPayload;
 import net.xivenestriealsilver.call_of_gaia.network.SetSpellDefaultPayload;
 import org.joml.Matrix4f;
@@ -55,7 +54,6 @@ public class SpellWheelScreen extends Screen {
 
         updateSelection(mouseX, mouseY, centerX, centerY, false);
 
-        // 1. Draw Subtle Concentric Ring Outlines
         drawCircleOutline(graphics, centerX, centerY, (float) DEADZONE_RADIUS, 0x55FFFFFF);
         drawCircleOutline(graphics, centerX, centerY, (float) INNER_RING_OUTER_EDGE, 0x77FFFFFF);
 
@@ -68,7 +66,6 @@ public class SpellWheelScreen extends Screen {
             drawCircleOutline(graphics, centerX, centerY, outerRadius, ringColor);
         }
 
-        // 2. Render Inner Ring (Spells)
         int spellCount = availableSpells.size();
         for (int i = 0; i < spellCount; i++) {
             double angle = getSpellAngle(i, spellCount);
@@ -81,7 +78,6 @@ public class SpellWheelScreen extends Screen {
             graphics.drawCenteredString(this.font, availableSpells.get(i).getPath(), x, y - 4, color);
         }
 
-        // 3. Render Outer Concentric Layers (CastingTypes)
         double spokeAngle = (selectedSpellIndex >= 0 && selectedSpellIndex < spellCount)
                 ? getSpellAngle(selectedSpellIndex, spellCount)
                 : -Math.PI / 2;
@@ -109,12 +105,11 @@ public class SpellWheelScreen extends Screen {
 
             String label = formatCastingTypeName(type);
             if (type == savedDefaultForSelected) {
-                label = "* " + label + " *"; // Marks the player's saved default!
+                label = "* " + label + " *";
             }
             graphics.drawCenteredString(this.font, label, x, y - 4, color);
         }
 
-        // 4. Center Live Stat Preview
         renderCenterStats(graphics, centerX, centerY, clientData);
     }
 
@@ -147,7 +142,6 @@ public class SpellWheelScreen extends Screen {
             graphics.drawCenteredString(this.font, "Cancel", centerX, centerY - 4, 0x777777);
         }
     }
-
     private void drawCircleOutline(GuiGraphics graphics, int centerX, int centerY, float radius, int argbColor) {
         float a = ((argbColor >> 24) & 0xFF) / 255.0f;
         float r = ((argbColor >> 16) & 0xFF) / 255.0f;
@@ -175,11 +169,20 @@ public class SpellWheelScreen extends Screen {
 
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (button == 0) { // Left-click locks selection
+        if (!isHoldMode) {
+            InputConstants.Key toggleKey = ModKeyMappings.OPEN_SPELL_WHEEL_TOGGLE.get().getKey();
+            if (toggleKey.getType() == InputConstants.Type.MOUSE && toggleKey.getValue() == button) {
+                confirmAndClose();
+                return true;
+            }
+        }
+
+        if (button == 0) {
             updateSelection((int) mouseX, (int) mouseY, this.width / 2, this.height / 2, true);
             return true;
         }
-        if (button == 1) { // Right-click saves the selected CastingType as default for the selected spell
+
+        if (button == 1) {
             if (selectedSpellIndex >= 0 && selectedSpellIndex < availableSpells.size()
                     && selectedTypeIndex >= 0 && selectedTypeIndex < castingTypes.length) {
                 CastingType chosenType = castingTypes[selectedTypeIndex];
@@ -187,7 +190,6 @@ public class SpellWheelScreen extends Screen {
                     ResourceLocation spellId = availableSpells.get(selectedSpellIndex);
                     PacketDistributor.sendToServer(new SetSpellDefaultPayload(spellId, chosenType));
 
-                    // Optimistically update client attachment so the '*' marker appears immediately
                     if (this.minecraft != null && this.minecraft.player != null) {
                         CastingData current = this.minecraft.player.getData(ModAttachments.CASTING_DATA);
                         this.minecraft.player.setData(ModAttachments.CASTING_DATA, current.withSpellDefault(spellId, chosenType));
@@ -196,18 +198,51 @@ public class SpellWheelScreen extends Screen {
                 }
             }
         }
+
         return super.mouseClicked(mouseX, mouseY, button);
     }
 
-    // ... keep updateSelection, getSpellAngle, isOvertakeSelected, getSliceIndex, formatCastingTypeName, confirmAndClose, keyPressed, keyReleased identical to before
+    @Override
+    public boolean mouseReleased(double mouseX, double mouseY, int button) {
+        if (isHoldMode) {
+            InputConstants.Key holdKey = ModKeyMappings.OPEN_SPELL_WHEEL_HOLD.get().getKey();
+            if (holdKey.getType() == InputConstants.Type.MOUSE && holdKey.getValue() == button) {
+                confirmAndClose();
+                return true;
+            }
+        }
+        return super.mouseReleased(mouseX, mouseY, button);
+    }
 
+    @Override
+    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        if (!isHoldMode) {
+            InputConstants.Key toggleKey = ModKeyMappings.OPEN_SPELL_WHEEL_TOGGLE.get().getKey();
+            if (toggleKey.getType() == InputConstants.Type.KEYSYM && toggleKey.getValue() == keyCode) {
+                confirmAndClose();
+                return true;
+            }
+        }
+        return super.keyPressed(keyCode, scanCode, modifiers);
+    }
+
+    @Override
+    public boolean keyReleased(int keyCode, int scanCode, int modifiers) {
+        if (isHoldMode) {
+            InputConstants.Key holdKey = ModKeyMappings.OPEN_SPELL_WHEEL_HOLD.get().getKey();
+            if (holdKey.getType() == InputConstants.Type.KEYSYM && holdKey.getValue() == keyCode) {
+                confirmAndClose();
+                return true;
+            }
+        }
+        return super.keyReleased(keyCode, scanCode, modifiers);
+    }
 
     private void updateSelection(int mouseX, int mouseY, int centerX, int centerY, boolean isClick) {
         double dx = mouseX - centerX;
         double dy = mouseY - centerY;
         double distance = Math.hypot(dx, dy);
 
-        // 1. Center Deadzone
         if (distance < DEADZONE_RADIUS) {
             if (isClick) {
                 selectedSpellIndex = -1;
@@ -224,42 +259,28 @@ public class SpellWheelScreen extends Screen {
         double angle = Math.atan2(dy, dx) + (Math.PI / 2);
         if (angle < 0) angle += 2 * Math.PI;
 
-        // 2. Inner Ring (Spells)
         if (distance <= INNER_RING_OUTER_EDGE) {
             if (!availableSpells.isEmpty() && (isClick || !spellLocked)) {
                 selectedSpellIndex = getSliceIndex(angle, availableSpells.size());
-                if (isClick) {
-                    spellLocked = true;
-                }
-                if (!typeLocked) {
-                    selectedTypeIndex = -1;
-                }
+                if (isClick) spellLocked = true;
+                if (!typeLocked) selectedTypeIndex = -1;
             }
             return;
         }
 
-        // 3. Concentric Outer Rings (2nd, 3rd, 4th... layers based on radial distance!)
         if (isClick || !typeLocked) {
             int layerIndex = (int) ((distance - INNER_RING_OUTER_EDGE) / OUTER_RING_THICKNESS);
-            // Clamp to outermost layer if mouse moves past the edge of the screen
             layerIndex = Math.min(layerIndex, castingTypes.length - 1);
-
             CastingType hoveredType = castingTypes[layerIndex];
 
             if (hoveredType == CastingType.OVERTAKING_INCANTATION) {
-                // Overtaking works whether or not a spell is selected
                 selectedSpellIndex = -1;
                 spellLocked = false;
                 selectedTypeIndex = layerIndex;
-                if (isClick) {
-                    typeLocked = true;
-                }
+                if (isClick) typeLocked = true;
             } else if (selectedSpellIndex != -1) {
-                // Any other CastingType applies to the currently hovered/locked spell
                 selectedTypeIndex = layerIndex;
-                if (isClick) {
-                    typeLocked = true;
-                }
+                if (isClick) typeLocked = true;
             }
         }
     }
@@ -300,23 +321,5 @@ public class SpellWheelScreen extends Screen {
             PacketDistributor.sendToServer(new CastSpellPayload(Optional.of(chosenSpell), chosenType));
         }
         this.onClose();
-    }
-
-    @Override
-    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
-        if (!isHoldMode && keyCode == ModKeyMappings.OPEN_SPELL_WHEEL_TOGGLE.get().getKey().getValue()) {
-            confirmAndClose();
-            return true;
-        }
-        return super.keyPressed(keyCode, scanCode, modifiers);
-    }
-
-    @Override
-    public boolean keyReleased(int keyCode, int scanCode, int modifiers) {
-        if (isHoldMode && keyCode == ModKeyMappings.OPEN_SPELL_WHEEL_HOLD.get().getKey().getValue()) {
-            confirmAndClose();
-            return true;
-        }
-        return super.keyReleased(keyCode, scanCode, modifiers);
     }
 }

@@ -8,8 +8,8 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.xivenestriealsilver.call_of_gaia.item.custom.tarot_cards.AbstractTarotCardItem;
+import net.xivenestriealsilver.call_of_gaia.magic.SpellWheelScreen;
 import net.xivenestriealsilver.call_of_gaia.network.TarotAbilityPayload;
-import net.xivenestriealsilver.call_of_gaia.soul_gui.SpellWheelScreen;
 
 import java.util.List;
 
