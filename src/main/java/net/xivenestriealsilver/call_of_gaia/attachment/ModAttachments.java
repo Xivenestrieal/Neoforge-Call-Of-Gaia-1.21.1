@@ -1,6 +1,7 @@
 package net.xivenestriealsilver.call_of_gaia.attachment;
 
 import com.mojang.serialization.Codec;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
@@ -18,4 +19,16 @@ public class ModAttachments {
                     .copyOnDeath()
                     .build()
     );
+
+    public static final Supplier<AttachmentType<CastingData>> CASTING_DATA = ATTACHMENT_TYPES.register(
+            "casting_data",
+            () -> AttachmentType.builder(() -> CastingData.DEFAULT)
+                    .serialize(CastingData.CODEC)
+                    .copyOnDeath()
+                    .build()
+    );
+    public static void register(IEventBus modEventBus) {
+        ATTACHMENT_TYPES.register(modEventBus);
+    }
+
 }

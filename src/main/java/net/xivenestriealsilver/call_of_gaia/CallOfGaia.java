@@ -11,6 +11,7 @@ import net.xivenestriealsilver.call_of_gaia.entity.client.IceSpearProjectileRend
 import net.xivenestriealsilver.call_of_gaia.entity.client.ZaaraRenderer;
 import net.xivenestriealsilver.call_of_gaia.item.ModCreativeModeTabs;
 import net.xivenestriealsilver.call_of_gaia.item.ModItems;
+import net.xivenestriealsilver.call_of_gaia.magic.ModSpells;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -57,7 +58,8 @@ public class CallOfGaia {
 
         ModEntities.register(modEventBus);
 
-        ModAttachments.ATTACHMENT_TYPES.register(modEventBus);
+        ModAttachments.register(modEventBus);
+        ModSpells.register(modEventBus);
 
         // Register the item to a creative tab
         modEventBus.addListener(this::addCreative);
