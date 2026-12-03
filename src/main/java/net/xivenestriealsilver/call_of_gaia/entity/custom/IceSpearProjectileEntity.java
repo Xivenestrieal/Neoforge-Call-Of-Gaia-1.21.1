@@ -1,6 +1,7 @@
 package net.xivenestriealsilver.call_of_gaia.entity.custom;
 
 import net.minecraft.core.Direction;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.AbstractArrow;
@@ -46,10 +47,15 @@ public class IceSpearProjectileEntity extends AbstractArrow {
         super.onHitEntity(result);
 
         if (!this.level().isClientSide) {
-            this.level().broadcastEntityEvent(this, (byte)3);
+            Entity target = result.getEntity();
+            Entity owner = this.getOwner();
+            target.hurt(this.damageSources().indirectMagic(this, owner), (float) this.getBaseDamage());
+            this.level().broadcastEntityEvent(this, (byte) 3);
             this.discard();
         }
+
     }
+
 
     @Override
     protected void onHitBlock(BlockHitResult result) {
@@ -75,4 +81,5 @@ public class IceSpearProjectileEntity extends AbstractArrow {
             groundedOffset = new Vec2(285f,180f);
         }
     }
+
 }

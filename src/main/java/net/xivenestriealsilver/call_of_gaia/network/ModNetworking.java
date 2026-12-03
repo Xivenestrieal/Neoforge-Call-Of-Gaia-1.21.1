@@ -16,5 +16,15 @@ public class ModNetworking {
                 TarotAbilityPayload.STREAM_CODEC,
                 TarotAbilityPayload::handleOnServer
         );
+        registrar.playToServer(
+                CastSpellPayload.TYPE,
+                CastSpellPayload.STREAM_CODEC,
+                CastSpellPayload::handleOnServer
+        );
+        registrar.playToServer(
+                SetSpellDefaultPayload.TYPE,
+                SetSpellDefaultPayload.STREAM_CODEC,
+                SetSpellDefaultPayload::handleOnServer
+        );
     }
 }

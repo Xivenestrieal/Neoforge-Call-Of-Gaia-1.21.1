@@ -145,5 +145,8 @@
 
 
   "key.call_of_gaia.tarot": "Activate Tarot Ability",
-  "key.call_of_gaia.category": "Call Of Gaia"
+  "key.call_of_gaia.category": "Call Of Gaia",
+  "key.call_of_gaia.cast_spell": "Cast Spell",
+  "key.call_of_gaia.toggle_spell_wheel": "Open Spell Wheel (toggle)",
+  "key.call_of_gaia.hold_spell_wheel": "Open Spell Wheele (hold)"
 }

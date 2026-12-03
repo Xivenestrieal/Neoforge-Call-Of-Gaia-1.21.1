@@ -2,19 +2,15 @@ package net.xivenestriealsilver.call_of_gaia;
 
 import net.xivenestriealsilver.call_of_gaia.keymapping.ModKeyMappings;
 import net.minecraft.client.Minecraft;
-import net.minecraft.network.chat.Component;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
-
-import java.util.Objects;
 
 // This class will not load on dedicated servers. Accessing client side code from here is safe.
 @Mod(value = CallOfGaia.MOD_ID, dist = Dist.CLIENT)
@@ -44,7 +40,7 @@ public class CallOfGaiaClient {
 */
     @SubscribeEvent
     public static void registerKeyMappings(RegisterKeyMappingsEvent event) {
-        event.register(ModKeyMappings.PRESS_TAROT.get());
+        event.register(ModKeyMappings.PRESS_ACTIVATE_TAROT.get());
     }
 
 
